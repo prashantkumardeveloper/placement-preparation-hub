@@ -355,3 +355,7 @@ This repository is pre-configured for **two separate Vercel projects** from the 
    - Framework Preset: **Vite** | Build Command: `npm run build` | Output Directory: `dist`.
    - `frontend/vercel.json` handles React Router SPA rewrites to `/index.html`.
    - Set `VITE_API_URL` to `https://<your-backend-vercel-domain>/api` and redeploy.
+   - <img width="1560" height="877" alt="Screenshot 2026-12-03 112109" src="https://github.com/user-attachments/assets/e5a201c4-d5a6-4339-aa97-8b9b94972294" />
+   <img width="1546" height="892" alt="Screenshot 2026-12-03 112148" src="https://github.com/user-attachments/assets/2b8019fc-a10e-4d07-840c-ef7690ebf7ac" />
+
+
