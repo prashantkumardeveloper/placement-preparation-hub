@@ -1,18 +1,35 @@
 const mongoose = require("mongoose");
 
+// Cache the Mongoose connection across serverless invocations
+const cached = global.__mongooseCache || (global.__mongooseCache = { conn: null, promise: null });
+
 const connectDB = async () => {
-  try {
-    console.log("Connecting to MongoDB...");
-
-    const conn = await mongoose.connect(process.env.MONGO_URI);
-
-    console.log("✅ MongoDB Connected:", conn.connection.host);
-
-  } catch (error) {
-    console.error("❌ MongoDB Connection Failed");
-    console.error(error);   // <-- IMPORTANT
-    process.exit(1);
+  if (cached.conn && mongoose.connection.readyState === 1) {
+    return cached.conn;
   }
+
+  const mongoUri = process.env.MONGO_URI;
+  if (!mongoUri) {
+    throw new Error("MONGO_URI environment variable is not configured");
+  }
+
+  if (!cached.promise) {
+    cached.promise = mongoose
+      .connect(mongoUri, {
+        bufferCommands: false,
+      })
+      .then((mongooseInstance) => {
+        console.log(`MongoDB Connected: ${mongooseInstance.connection.host}`);
+        return mongooseInstance;
+      })
+      .catch((error) => {
+        cached.promise = null;
+        throw error;
+      });
+  }
+
+  cached.conn = await cached.promise;
+  return cached.conn;
 };
 
 module.exports = connectDB;
