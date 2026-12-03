@@ -1,48 +1,62 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Home from "../pages/Home";
+import About from "../pages/About";
 import Login from "../pages/Login";
 import Signup from "../pages/Signup";
 import Dashboard from "../pages/Dashboard";
-import AdminDashboard from "../pages/AdminDashboard";
-import AddQuestion from "../pages/AddQuestion";
+import Profile from "../pages/Profile";
+import Bookmarks from "../pages/Bookmarks";
 
 import DSA from "../pages/DSA";
-import Arrays from "../pages/Arrays";
 import Aptitude from "../pages/Aptitude";
-import DBMS from "../pages/DBMS";
-import OperatingSystem from "../pages/OperatingSystem";
-import ComputerNetworks from "../pages/ComputerNetworks";
 import CSFundamentals from "../pages/CSFundamentals";
 import Companies from "../pages/Companies";
-import Bookmarks from "../pages/Bookmarks";
+import TopicPage from "../pages/TopicPage";
 import HR from "../pages/HR";
-import NotFound from "../pages/NotFound";
-import Strings from "../pages/Strings";
-import Hashing from "../pages/Hashing";
-import Quantitative from "../pages/Quantitative";
-import TCS from "../pages/TCS";
-import Logical from "../pages/Logical";
 import HRAnswer from "../pages/HRAnswer";
 
+import AdminDashboard from "../pages/AdminDashboard";
+import AddQuestion from "../pages/AddQuestion";
+import ManageQuestions from "../pages/ManageQuestions";
+import ManageStudents from "../pages/ManageStudents";
+import NotFound from "../pages/NotFound";
+
 import ProtectedRoute from "./ProtectedRoute";
+import AdminRoute from "./AdminRoute";
 
 function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-
         {/* Public Routes */}
         <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
         <Route path="/login" element={<Login />} />
         <Route path="/signup" element={<Signup />} />
 
-        {/* Protected Routes */}
+        {/* Protected Student Routes */}
         <Route
           path="/dashboard"
           element={
             <ProtectedRoute>
               <Dashboard />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute>
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/bookmarks"
+          element={
+            <ProtectedRoute>
+              <Bookmarks />
             </ProtectedRoute>
           }
         />
@@ -55,30 +69,11 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
-
         <Route
-          path="/dsa/arrays"
+          path="/dsa/:slug"
           element={
             <ProtectedRoute>
-              <Arrays />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/dsa/strings"
-          element={
-            <ProtectedRoute>
-              <Strings />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/dsa/hashing"
-          element={
-            <ProtectedRoute>
-              <Hashing />
+              <TopicPage section="dsa" />
             </ProtectedRoute>
           }
         />
@@ -91,21 +86,11 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
-
         <Route
-          path="/aptitude/quantitative"
+          path="/aptitude/:slug"
           element={
             <ProtectedRoute>
-              <Quantitative />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/aptitude/logical"
-          element={
-            <ProtectedRoute>
-              <Logical />
+              <TopicPage section="aptitude" />
             </ProtectedRoute>
           }
         />
@@ -118,30 +103,11 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
-
         <Route
-          path="/cs-fundamentals/dbms"
+          path="/cs-fundamentals/:slug"
           element={
             <ProtectedRoute>
-              <DBMS />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/cs-fundamentals/os"
-          element={
-            <ProtectedRoute>
-              <OperatingSystem />
-            </ProtectedRoute>
-          }
-        />
-
-        <Route
-          path="/cs-fundamentals/cn"
-          element={
-            <ProtectedRoute>
-              <ComputerNetworks />
+              <TopicPage section="cs" />
             </ProtectedRoute>
           }
         />
@@ -154,21 +120,20 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
-
         <Route
-          path="/companies/tcs"
+          path="/companies/:slug"
           element={
             <ProtectedRoute>
-              <TCS />
+              <TopicPage section="company" />
             </ProtectedRoute>
           }
         />
 
         <Route
-          path="/bookmarks"
+          path="/resources"
           element={
             <ProtectedRoute>
-              <Bookmarks />
+              <TopicPage section="resources" />
             </ProtectedRoute>
           }
         />
@@ -181,7 +146,6 @@ function AppRoutes() {
             </ProtectedRoute>
           }
         />
-
         <Route
           path="/hr/:id"
           element={
@@ -191,12 +155,42 @@ function AppRoutes() {
           }
         />
 
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/admin/add-question" element={<AddQuestion />} />
+        {/* Protected Admin Routes */}
+        <Route
+          path="/admin"
+          element={
+            <AdminRoute>
+              <AdminDashboard />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/add-question"
+          element={
+            <AdminRoute>
+              <AddQuestion />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/questions"
+          element={
+            <AdminRoute>
+              <ManageQuestions />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="/admin/students"
+          element={
+            <AdminRoute>
+              <ManageStudents />
+            </AdminRoute>
+          }
+        />
 
         {/* 404 */}
         <Route path="*" element={<NotFound />} />
-
       </Routes>
     </BrowserRouter>
   );

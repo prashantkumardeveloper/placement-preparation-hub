@@ -1,40 +1,31 @@
 import API from "./api";
 
-// ======================
-// Get All Questions
-// ======================
 export const getQuestions = async (params = {}) => {
-  const response = await API.get("/questions", {
-    params,
-  });
-
+  const response = await API.get("/questions", { params });
   return response.data;
 };
 
-// ======================
-// Get Dashboard Stats
-// ======================
+export const getQuestionById = async (id) => {
+  const response = await API.get(`/questions/${id}`);
+  return response.data;
+};
+
 export const getStats = async () => {
   const response = await API.get("/questions/stats");
-
   return response.data;
 };
 
-// ======================
-// Add Question
-// ======================
 export const addQuestion = async (question) => {
-  const token = localStorage.getItem("token");
+  const response = await API.post("/questions", question);
+  return response.data;
+};
 
-  const response = await API.post(
-    "/questions",
-    question,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
-    }
-  );
+export const updateQuestion = async (id, question) => {
+  const response = await API.put(`/questions/${id}`, question);
+  return response.data;
+};
 
+export const deleteQuestion = async (id) => {
+  const response = await API.delete(`/questions/${id}`);
   return response.data;
 };

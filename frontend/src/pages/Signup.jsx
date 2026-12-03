@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link, Navigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
 import { registerUser } from "../services/authService";
 import { useAuth } from "../context/AuthContext";
 
@@ -8,20 +9,19 @@ function Signup() {
   const { login, token } = useAuth();
 
   const [loading, setLoading] = useState(false);
-
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-
-  if (token) {
-    return <Navigate to="/dashboard" replace />;
-  }
-
+  const [errorMessage, setErrorMessage] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
   });
+
+  if (token) {
+    return <Navigate to="/dashboard" replace />;
+  }
 
   const handleChange = (e) => {
     setFormData({
@@ -32,14 +32,20 @@ function Signup() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setErrorMessage("");
+
+    if (formData.name.trim().length < 2) {
+      setErrorMessage("Name must be at least 2 characters.");
+      return;
+    }
 
     if (formData.password.length < 6) {
-      alert("Password must be at least 6 characters");
+      setErrorMessage("Password must be at least 6 characters.");
       return;
     }
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match");
+      setErrorMessage("Passwords do not match.");
       return;
     }
 
@@ -47,163 +53,139 @@ function Signup() {
 
     try {
       const data = await registerUser({
-        name: formData.name,
-        email: formData.email,
+        name: formData.name.trim(),
+        email: formData.email.trim(),
         password: formData.password,
       });
 
       login(data.user, data.token);
-
-      alert("Account Created Successfully!");
-
-      navigate("/dashboard");
-
+      navigate("/dashboard", { replace: true });
     } catch (error) {
-      alert(error.response?.data?.message || "Signup Failed");
+      setErrorMessage(
+        error.response?.data?.message || "Signup failed. Please try again."
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-r from-green-600 via-blue-600 to-purple-700 flex justify-center items-center px-4">
+    <div className="min-h-screen flex flex-col bg-gradient-to-br from-emerald-600 via-blue-600 to-purple-700">
+      <Navbar />
 
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
+      <div className="flex-1 flex justify-center items-center px-4 py-10">
+        <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 sm:p-8">
+          <div className="text-center mb-6">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Create Student Account
+            </h1>
+            <p className="text-slate-500 text-sm mt-1.5">
+              Start tracking your placement preparation today
+            </p>
+          </div>
 
-        <div className="text-center mb-8">
+          {errorMessage && (
+            <div className="mb-5 p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-medium">
+              {errorMessage}
+            </div>
+          )}
 
-          <h1 className="text-4xl font-bold text-green-600">
-            Placement Preparation Hub
-          </h1>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block mb-1.5 text-sm font-semibold text-slate-700">
+                Full Name
+              </label>
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter your full name"
+                value={formData.name}
+                onChange={handleChange}
+                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                required
+              />
+            </div>
 
-          <p className="text-gray-500 mt-2">
-            Create your account
+            <div>
+              <label className="block mb-1.5 text-sm font-semibold text-slate-700">
+                Email
+              </label>
+              <input
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+                value={formData.email}
+                onChange={handleChange}
+                className="w-full border border-slate-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                required
+              />
+            </div>
+
+            <div>
+              <label className="block mb-1.5 text-sm font-semibold text-slate-700">
+                Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  placeholder="At least 6 characters"
+                  value={formData.password}
+                  onChange={handleChange}
+                  className="w-full border border-slate-300 rounded-xl px-4 py-3 pr-16 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-3.5 text-xs text-emerald-700 font-semibold cursor-pointer"
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label className="block mb-1.5 text-sm font-semibold text-slate-700">
+                Confirm Password
+              </label>
+              <div className="relative">
+                <input
+                  type={showConfirmPassword ? "text" : "password"}
+                  name="confirmPassword"
+                  placeholder="Re-enter password"
+                  value={formData.confirmPassword}
+                  onChange={handleChange}
+                  className="w-full border border-slate-300 rounded-xl px-4 py-3 pr-16 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  className="absolute right-4 top-3.5 text-xs text-emerald-700 font-semibold cursor-pointer"
+                >
+                  {showConfirmPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 transition text-white py-3 rounded-xl font-semibold cursor-pointer"
+            >
+              {loading ? "Creating Account..." : "Create Account"}
+            </button>
+          </form>
+
+          <p className="text-center mt-6 text-sm text-slate-600">
+            Already have an account?{" "}
+            <Link to="/login" className="text-blue-600 font-semibold hover:underline">
+              Login
+            </Link>
           </p>
-
         </div>
-
-        <form onSubmit={handleSubmit}>
-
-          <div className="mb-4">
-
-            <label className="block mb-2 font-semibold">
-              Full Name
-            </label>
-
-            <input
-              type="text"
-              name="name"
-              placeholder="Enter your name"
-              value={formData.name}
-              onChange={handleChange}
-              className="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
-              required
-            />
-
-          </div>
-
-          <div className="mb-4">
-
-            <label className="block mb-2 font-semibold">
-              Email
-            </label>
-
-            <input
-              type="email"
-              name="email"
-              placeholder="Enter your email"
-              value={formData.email}
-              onChange={handleChange}
-              className="w-full border rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-green-500"
-              required
-            />
-
-          </div>
-
-          <div className="mb-4">
-
-            <label className="block mb-2 font-semibold">
-              Password
-            </label>
-
-            <div className="relative">
-
-              <input
-                type={showPassword ? "text" : "password"}
-                name="password"
-                placeholder="Enter password"
-                value={formData.password}
-                onChange={handleChange}
-                className="w-full border rounded-lg px-4 py-3 pr-16 focus:outline-none focus:ring-2 focus:ring-green-500"
-                required
-              />
-
-              <button
-                type="button"
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-4 top-3 text-green-600 font-semibold"
-              >
-                {showPassword ? "Hide" : "Show"}
-              </button>
-
-            </div>
-
-          </div>
-
-          <div className="mb-6">
-
-            <label className="block mb-2 font-semibold">
-              Confirm Password
-            </label>
-
-            <div className="relative">
-
-              <input
-                type={showConfirmPassword ? "text" : "password"}
-                name="confirmPassword"
-                placeholder="Confirm password"
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                className="w-full border rounded-lg px-4 py-3 pr-16 focus:outline-none focus:ring-2 focus:ring-green-500"
-                required
-              />
-
-              <button
-                type="button"
-                onClick={() =>
-                  setShowConfirmPassword(!showConfirmPassword)
-                }
-                className="absolute right-4 top-3 text-green-600 font-semibold"
-              >
-                {showConfirmPassword ? "Hide" : "Show"}
-              </button>
-
-            </div>
-
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-green-600 hover:bg-green-700 transition text-white py-3 rounded-lg font-semibold"
-          >
-            {loading ? "Creating Account..." : "Signup"}
-          </button>
-
-        </form>
-
-        <p className="text-center mt-6 text-gray-600">
-          Already have an account?{" "}
-          <Link
-            to="/login"
-            className="text-blue-600 font-semibold hover:underline"
-          >
-            Login
-          </Link>
-        </p>
-
       </div>
-
     </div>
   );
 }
