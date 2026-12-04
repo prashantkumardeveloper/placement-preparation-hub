@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import ContactSupport from "../components/ContactSupport";
 import Footer from "../components/Footer";
 import { useAuth } from "../context/AuthContext";
 
@@ -62,7 +63,7 @@ function Home() {
           ))}
         </div>
 
-        <div className="mt-14 bg-white border border-slate-200 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+        <div className="mt-14 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
           <div>
             <h3 className="text-2xl font-bold text-slate-900">
               Ready to start your placement journey?
@@ -71,7 +72,7 @@ function Home() {
               Create your free student account to save bookmarks and track solved questions across every module.
             </p>
           </div>
-          <div className="flex gap-3 shrink-0">
+          <div className="flex flex-wrap gap-3 shrink-0">
             <Link
               to={token ? "/dashboard" : "/signup"}
               className="px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold hover:bg-blue-700 transition"
@@ -86,6 +87,8 @@ function Home() {
             </Link>
           </div>
         </div>
+
+        <ContactSupport />
       </main>
 
       <Footer />

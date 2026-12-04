@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { SITE_CONFIG } from "../config/siteConfig";
 
 function Navbar() {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ function Navbar() {
   };
 
   const navClass = ({ isActive }) =>
-    `px-2.5 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition ${
+    `px-2 lg:px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-medium whitespace-nowrap transition ${
       isActive
         ? "bg-white/20 text-white"
         : "text-blue-100 hover:text-white hover:bg-white/10"
@@ -22,17 +23,17 @@ function Navbar() {
 
   return (
     <nav className="bg-gradient-to-r from-blue-700 via-indigo-700 to-blue-800 text-white shadow-md sticky top-0 z-40">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex justify-between items-center gap-3">
         <Link
           to={token ? "/dashboard" : "/"}
-          className="text-base sm:text-lg font-bold tracking-tight whitespace-nowrap shrink-0 flex items-center gap-2"
+          className="text-base lg:text-lg font-bold tracking-tight whitespace-nowrap shrink-0 flex items-center gap-2"
           onClick={() => setMenuOpen(false)}
         >
-          <span>Placement Preparation Hub</span>
+          <span>{SITE_CONFIG.name}</span>
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-1.5 lg:gap-2">
+        <div className="hidden lg:flex items-center gap-1 lg:gap-1.5">
           {token ? (
             <>
               <NavLink to="/dashboard" className={navClass}>
@@ -59,17 +60,14 @@ function Navbar() {
               {user?.role === "admin" && (
                 <NavLink
                   to="/admin"
-                  className="px-3 py-1.5 rounded-lg text-sm font-semibold bg-amber-400 text-slate-900 hover:bg-amber-300 transition"
+                  className="px-2.5 py-1.5 rounded-lg text-xs lg:text-sm font-semibold whitespace-nowrap bg-amber-400 text-slate-900 hover:bg-amber-300 transition"
                 >
                   Admin
                 </NavLink>
               )}
-              <span className="ml-2 text-sm text-blue-100 font-medium hidden xl:inline">
-                Hi, {user?.name?.split(" ")[0] || "Student"}
-              </span>
               <button
                 onClick={handleLogout}
-                className="ml-2 bg-rose-500 hover:bg-rose-600 text-white text-sm font-semibold px-3.5 py-1.5 rounded-lg transition cursor-pointer"
+                className="ml-1 bg-rose-500 hover:bg-rose-600 text-white text-xs lg:text-sm font-semibold whitespace-nowrap px-3 py-1.5 rounded-lg transition cursor-pointer"
               >
                 Logout
               </button>
@@ -100,7 +98,7 @@ function Navbar() {
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
-          className="md:hidden p-2 rounded-lg hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/40 cursor-pointer"
+          className="lg:hidden p-2 rounded-lg hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white/40 cursor-pointer"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             {menuOpen ? (
@@ -114,7 +112,7 @@ function Navbar() {
 
       {/* Mobile Drawer */}
       {menuOpen && (
-        <div className="md:hidden border-t border-white/15 bg-blue-800 px-4 py-3 space-y-1.5">
+        <div className="lg:hidden border-t border-white/15 bg-blue-800 px-4 py-3 space-y-1.5">
           {token ? (
             <>
               <NavLink to="/dashboard" className="block px-3 py-2 rounded-lg hover:bg-white/10" onClick={() => setMenuOpen(false)}>
